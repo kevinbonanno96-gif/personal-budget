@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Personal Budget & Finance – app per gestire spese e budget su Android</title>
+<meta name="description" content="App Android per tenere sotto controllo le spese in totale privacy: scansiona scontrini, aggiungi spese a voce, usa il widget, imposta il budget e consulta report chiari.">
+<!-- TODO: sostituisci TUO_URL_GITHUB_PAGES con l’URL finale del tuo sito (es. https://utente.github.io/personal-budget-finance/) -->
+<link rel="canonical" href="TUO_URL_GITHUB_PAGES">
+<meta property="og:type" content="website">
+<meta property="og:url" content="TUO_URL_GITHUB_PAGES">
+<meta property="og:title" content="Personal Budget & Finance – gestisci spese e budget su Android">
+<meta property="og:description" content="Scontrini con scansione automatica, spese a voce, widget, più conti, report ed esportazione in Excel.">
+<meta property="og:image" content="https://play-lh.googleusercontent.com/PSwRjwpIVTypkw01gizUzp_GzgodREd2oa8NUCqfh2aEUE2XTZT4zvScazKSQysmU92llVaXSxT_azywOtj6fw=s512">
+<link rel="icon" href="https://play-lh.googleusercontent.com/PSwRjwpIVTypkw01gizUzp_GzgodREd2oa8NUCqfh2aEUE2XTZT4zvScazKSQysmU92llVaXSxT_azywOtj6fw=s64">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+:root{
+  --ink:#12263a; --paper:#f3f7f8; --card:#ffffff; --line:#d9e3e8;
+  --teal:#0b6b63; --teal-soft:#dff3f0; --teal-ink:#ffffff; --coin:#f2b230; --muted:#4f6377;
+  --glow:rgba(11,107,99,.14);
+  --head:'Bricolage Grotesque','Trebuchet MS',system-ui,sans-serif;
+  --body:'Source Sans 3',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ink:#e8f0f6; --paper:#0d1a25; --card:#142636; --line:#26415a;
+    --teal:#44c7b8; --teal-soft:#12383a; --teal-ink:#06201d; --muted:#9fb2c5;
+    --glow:rgba(68,199,184,.16); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#e8f0f6; --paper:#0d1a25; --card:#142636; --line:#26415a;
+  --teal:#44c7b8; --teal-soft:#12383a; --teal-ink:#06201d; --muted:#9fb2c5;
+  --glow:rgba(68,199,184,.16); color-scheme:dark;
+}
+*{box-sizing:border-box}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 var(--body)}
+h1,h2,h3{font-family:var(--head);line-height:1.15;margin:0}
+a{color:var(--teal)}
+a:focus-visible,summary:focus-visible,.play:focus-visible{outline:3px solid var(--coin);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem}
+
+/* Top bar */
+.bar{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}
+.brand{display:flex;align-items:center;gap:.65rem;font:700 1.1rem var(--head);color:var(--ink);text-decoration:none}
+.brand img{width:36px;height:36px;border-radius:9px}
+.bar nav{display:none;gap:1.5rem}
+.bar nav a{color:var(--muted);text-decoration:none;font-weight:600}
+.bar nav a:hover{color:var(--teal)}
+@media(min-width:700px){.bar nav{display:flex}}
+
+/* Hero */
+.hero-bg{background:radial-gradient(900px 420px at 85% 0%,var(--glow),transparent 70%),radial-gradient(600px 360px at 0% 30%,var(--glow),transparent 70%)}
+.hero{display:grid;gap:3rem;padding:2.5rem 0 4rem;align-items:center}
+@media(min-width:820px){.hero{grid-template-columns:1.1fr .9fr}}
+.app-icon{width:96px;height:96px;border-radius:22px;box-shadow:0 10px 28px rgba(18,38,58,.22);display:block;margin-bottom:1.5rem}
+h1{font-size:clamp(2.3rem,6vw,3.7rem);font-weight:800;letter-spacing:-.025em}
+.lead{font-size:1.25rem;color:var(--muted);max-width:33em;margin:1.25rem 0 1.75rem}
+.play{display:inline-flex;align-items:center;gap:.75rem;background:var(--ink);color:var(--paper);
+  text-decoration:none;padding:.8rem 1.5rem;border-radius:12px;font:700 1.1rem var(--head);
+  box-shadow:0 8px 20px rgba(18,38,58,.2);transition:transform .15s}
+.play small{display:block;font:400 .72rem var(--body);opacity:.8}
+.play:hover{transform:translateY(-2px)}
+.pills{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem;padding:0;list-style:none}
+.pills li{background:var(--teal-soft);color:var(--teal);font-weight:600;font-size:.92rem;padding:.3rem .8rem;border-radius:99px}
+.receipt{background:var(--card);padding:1.6rem 1.5rem 2.2rem;border:1px solid var(--line);
+  font:500 .98rem/1.9 ui-monospace,Menlo,Consolas,monospace;max-width:340px;justify-self:center;width:100%;
+  transform:rotate(2deg);filter:drop-shadow(0 14px 22px rgba(18,38,58,.18));
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;
+  mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%}
+.receipt div{display:flex;justify-content:space-between;gap:1rem}
+.receipt .t{border-top:2px dashed var(--line);margin-top:.5rem;padding-top:.5rem;font-weight:700}
+.receipt .tag{color:var(--teal);font-size:.85rem}
+.receipt h3{font:700 1rem var(--head);margin-bottom:.5rem}
+
+section{padding:4rem 0}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);margin-bottom:.5rem;letter-spacing:-.015em}
+.sub{color:var(--muted);margin:0 0 2rem;max-width:40em}
+.alt{background:var(--card);border-block:1px solid var(--line)}
+
+/* Funzionalità */
+.feat{list-style:none;padding:0;margin:0;display:grid;gap:1rem}
+@media(min-width:640px){.feat{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){.feat{grid-template-columns:repeat(3,1fr)}}
+.feat li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.25rem}
+.feat .ic{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--teal-soft);font-size:1.4rem;margin-bottom:.8rem}
+.feat h3{font-size:1.15rem;margin-bottom:.3rem}
+.feat p{margin:0;color:var(--muted);font-size:1rem}
+
+/* Screenshot */
+.shots{display:flex;gap:1.1rem;overflow-x:auto;padding:.5rem .25rem 1.25rem;scroll-snap-type:x proximity}
+.shots img{height:min(440px,70vw);width:auto;flex:0 0 auto;border-radius:22px;border:6px solid var(--ink);
+  background:var(--line);scroll-snap-align:start;box-shadow:0 10px 24px rgba(18,38,58,.18)}
+
+/* Privacy */
+.priv{display:grid;gap:1.5rem;align-items:center}
+@media(min-width:760px){.priv{grid-template-columns:auto 1fr}}
+.shield{font-size:3.5rem}
+
+/* FAQ */
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.25rem;margin-bottom:.75rem}
+summary{cursor:pointer;font:700 1.12rem var(--head);list-style:none;display:flex;justify-content:space-between;gap:1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--teal);font-size:1.5rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:.75rem 0 0;max-width:60ch;color:var(--muted)}
+
+.cta{background:var(--teal);color:var(--teal-ink);border-radius:24px;padding:3rem 1.5rem;text-align:center}
+.cta img{width:72px;height:72px;border-radius:17px;margin-bottom:1rem}
+.cta h2{margin-bottom:1.25rem}
+.cta .play{background:var(--paper);color:var(--ink)}
+footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"SoftwareApplication",
+      "name":"personal BUDGET&FINANCE",
+      "applicationCategory":"FinanceApplication",
+      "operatingSystem":"Android",
+      "description":"App Android per gestire le spese personali e monitorare il budget: scansione scontrini con categorizzazione automatica, spese a voce, widget, più conti, notifiche di budget, report, tracciamento investimenti ed esportazione in Excel.",
+      "url":"https://play.google.com/store/apps/details?id=it.finanza.personalbudget",
+      "image":"https://play-lh.googleusercontent.com/PSwRjwpIVTypkw01gizUzp_GzgodREd2oa8NUCqfh2aEUE2XTZT4zvScazKSQysmU92llVaXSxT_azywOtj6fw=s512",
+      "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},
+      "author":{"@type":"Person","name":"Kevin Bonanno"}
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {"@type":"Question","name":"I miei dati vengono raccolti o condivisi con terze parti?","acceptedAnswer":{"@type":"Answer","text":"No. L’app non raccoglie dati personali né li condivide con terze parti."}},
+        {"@type":"Question","name":"Posso scansionare gli scontrini?","acceptedAnswer":{"@type":"Answer","text":"Sì. Scansioni scontrini e fatture e ogni voce viene categorizzata automaticamente."}},
+        {"@type":"Question","name":"Posso aggiungere una spesa a voce?","acceptedAnswer":{"@type":"Answer","text":"Sì. Detti la spesa con una nota vocale e viene registrata."}},
+        {"@type":"Question","name":"Posso gestire più conti?","acceptedAnswer":{"@type":"Answer","text":"Sì. Puoi tenere separati contanti, carte e risparmi con conti multipli."}},
+        {"@type":"Question","name":"Posso esportare i miei dati in Excel?","acceptedAnswer":{"@type":"Answer","text":"Sì, l’app permette di esportare i dati in Excel."}},
+        {"@type":"Question","name":"In quali lingue è disponibile?","acceptedAnswer":{"@type":"Answer","text":"L’app è multilingua ed è disponibile in tutte le lingue."}}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<div class="hero-bg">
+<div class="wrap">
+  <div class="bar">
+    <a class="brand" href="#"><img src="https://play-lh.googleusercontent.com/PSwRjwpIVTypkw01gizUzp_GzgodREd2oa8NUCqfh2aEUE2XTZT4zvScazKSQysmU92llVaXSxT_azywOtj6fw=s96" alt="" width="36" height="36">personal BUDGET&amp;FINANCE</a>
+    <nav><a href="#funzionalita">Funzionalità</a><a href="#screenshot">Screenshot</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a></nav>
+  </div>
+
+  <header class="hero">
+    <div>
+      <img class="app-icon" src="https://play-lh.googleusercontent.com/PSwRjwpIVTypkw01gizUzp_GzgodREd2oa8NUCqfh2aEUE2XTZT4zvScazKSQysmU92llVaXSxT_azywOtj6fw=s192" alt="Icona dell’app personal BUDGET&FINANCE" width="96" height="96">
+      <h1>Tieni sotto controllo le tue spese, senza fatica</h1>
+      <p class="lead">L’app Android per registrare le spese con una foto allo scontrino o con la voce, impostare un budget e capire dove vanno i tuoi soldi.</p>
+      <a class="play" href="https://play.google.com/store/apps/details?id=it.finanza.personalbudget" target="_blank" rel="noopener">
+        <span aria-hidden="true">▶</span><span><small>Scaricala gratis da</small>Google Play</span>
+      </a>
+      <ul class="pills">
+        <li>100% Offline / Dati locali</li><li>Scontrini con scansione</li><li>Spese a voce</li><li>Widget</li><li>Export in Excel</li>
+      </ul>
+    </div>
+    <div class="receipt" aria-hidden="true">
+      <h3>Scontrino scansionato</h3>
+      <div><span>Pane e latte</span><span>4,20</span></div>
+      <div class="tag"><span>→ Alimentari</span></div>
+      <div><span>Detersivo</span><span>3,90</span></div>
+      <div class="tag"><span>→ Casa</span></div>
+      <div><span>Caffè</span><span>1,30</span></div>
+      <div class="tag"><span>→ Bar</span></div>
+      <div class="t"><span>Totale</span><span>9,40</span></div>
+    </div>
+  </header>
+</div>
+</div>
+
+<main>
+  <section id="funzionalita">
+    <div class="wrap">
+      <h2>Tutto quello che serve per il tuo budget</h2>
+      <p class="sub">Registra una spesa in pochi secondi e guarda come cambia il tuo budget.</p>
+      <ul class="feat">
+        <li><div class="ic" aria-hidden="true">📸</div><h3>Scansiona scontrini e fatture</h3><p>Ogni voce viene categorizzata in automatico.</p></li>
+        <li><div class="ic" aria-hidden="true">🎙️</div><h3>Spese a voce</h3><p>Detta la spesa e viene registrata.</p></li>
+        <li><div class="ic" aria-hidden="true">⚡</div><h3>Widget sulla Home</h3><p>Aggiungi una spesa senza aprire l’app.</p></li>
+        <li><div class="ic" aria-hidden="true">✍️</div><h3>Inserimento manuale</h3><p>Sempre disponibile quando preferisci scrivere.</p></li>
+        <li><div class="ic" aria-hidden="true">🗂️</div><h3>Categorie personalizzabili</h3><p>Modifica quelle esistenti o creane di nuove.</p></li>
+        <li><div class="ic" aria-hidden="true">🏦</div><h3>Più conti</h3><p>Tieni separati contanti, carte e risparmi.</p></li>
+        <li><div class="ic" aria-hidden="true">🔔</div><h3>Avvisi di budget</h3><p>Una notifica quando superi il limite impostato.</p></li>
+        <li><div class="ic" aria-hidden="true">📊</div><h3>Report e grafici</h3><p>Capisci a colpo d’occhio dove vanno i tuoi soldi.</p></li>
+        <li><div class="ic" aria-hidden="true">📈</div><h3>Investimenti</h3><p>Tieni traccia anche dei tuoi investimenti.</p></li>
+        <li><div class="ic" aria-hidden="true">📤</div><h3>Esportazione in Excel</h3><p>Porta i tuoi dati fuori dall’app quando ti servono.</p></li>
+        <li><div class="ic" aria-hidden="true">🌍</div><h3>Tutte le lingue</h3><p>Interfaccia multilingua.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="screenshot" class="alt">
+    <div class="wrap">
+      <h2>Guarda l’app in azione</h2>
+      <p class="sub">Scorri per vedere le schermate.</p>
+      <div class="shots" tabindex="0" aria-label="Screenshot dell’app">
+        <img src="https://play-lh.googleusercontent.com/A0lzWUmbdJaIGl85YBjysUyBa1BtedyP-Lid6s3FvcSYCNkCDNdOg-AT8PTYJgTdjJ_wkx44QJRLd-ftzRCIGLk=w600" alt="Screenshot 1 dell’app" loading="lazy">
+        <img src="https://play-lh.googleusercontent.com/rYePI7-ea5aQH1iSxB9km1SozUdMsBQI4e1P4TSmzM-lM9v7dK7QNQ3Cs8JnDiEaa8rlcRF9j5sLl3oE1etopQ=w600" alt="Screenshot 2 dell’app" loading="lazy">
+        <img src="https://play-lh.googleusercontent.com/0hZwaRwbpW4eIeKYPO-1rFg0spYguhhKPrQpO-wkCHPLcD8mPRE-yvTv-0q8IQrmVQl19cpLZ7ENKZOLzKK2nw=w600" alt="Screenshot 3 dell’app" loading="lazy">
+        <img src="https://play-lh.googleusercontent.com/u5BR54Kppz1BodMCRh6j1VtZK1ul8bpv-F4i2_0Hb_F84TumfEbBGtANJw7t542mpMOOH7RxxscdxIH0DKygGQ=w600" alt="Screenshot 4 dell’app" loading="lazy">
+        <img src="https://play-lh.googleusercontent.com/Upv0tyqTm3E_crxFKVodjG_HEJG66Xya8Ovg43GwwhgQ66AzBtEt_5Sa2zjft7Txeu96t05MhJf1FV3GixQy7jE=w600" alt="Screenshot 5 dell’app" loading="lazy">
+        <img src="https://play-lh.googleusercontent.com/oT-dZLSdgs5DqnmI8r8tmWEbZrjOiQ-sGTakKNH0KsKwHz8rlEDVbal9pyq1EHLMoLllldONBJSQn3MBviSezg=w600" alt="Screenshot 6 dell’app" loading="lazy">
+        <img src="https://play-lh.googleusercontent.com/g5kqX9rtBJFNeszc0YlnTPAKD_SQzOTLq3cHUnxh2qN4j81W0btOOuUCSCh_aoolIKGV5_qU58XApzdKlBAXjw=w600" alt="Screenshot 7 dell’app" loading="lazy">
+        <img src="https://play-lh.googleusercontent.com/veiUa4E3VCUuXGGL4hqyuqmkkQo5F6BayR2Sp_P35bz5LlJaO1o_c0C2JlIb3mt8ZAiRyWVA8nc12Z3QY1OO=w600" alt="Screenshot 8 dell’app" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <div class="wrap priv">
+      <div class="shield" aria-hidden="true">🛡️</div>
+      <div>
+        <h2>La tua privacy</h2>
+        <p class="sub" style="margin:0">I tuoi dati restano sotto il tuo controllo: non raccolgo dati personali né li condivido con terze parti. <a href="https://sites.google.com/view/personal-budget-privacy/home-page" target="_blank" rel="noopener">Leggi l’informativa sulla privacy</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="alt">
+    <div class="wrap">
+      <h2>Domande frequenti</h2>
+      <p class="sub">Le risposte alle domande più comuni.</p>
+      <details open><summary>I miei dati vengono raccolti o condivisi con terze parti?</summary>
+        <p>No. L’app non raccoglie dati personali né li condivide con terze parti.</p></details>
+      <details><summary>Posso scansionare gli scontrini?</summary>
+        <p>Sì. Scansioni scontrini e fatture e ogni voce viene categorizzata automaticamente.</p></details>
+      <details><summary>Posso aggiungere una spesa a voce?</summary>
+        <p>Sì. Detti la spesa con una nota vocale e viene registrata.</p></details>
+      <details><summary>Posso gestire più conti?</summary>
+        <p>Sì. Puoi tenere separati contanti, carte e risparmi.</p></details>
+      <details><summary>Posso esportare i miei dati in Excel?</summary>
+        <p>Sì, l’app permette di esportare i dati in Excel.</p></details>
+      <details><summary>In quali lingue è disponibile?</summary>
+        <p>L’app è multilingua ed è disponibile in tutte le lingue.</p></details>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cta">
+        <img src="https://play-lh.googleusercontent.com/PSwRjwpIVTypkw01gizUzp_GzgodREd2oa8NUCqfh2aEUE2XTZT4zvScazKSQysmU92llVaXSxT_azywOtj6fw=s144" alt="" width="72" height="72">
+        <h2>Inizia a tenere traccia delle tue spese</h2>
+        <a class="play" href="https://play.google.com/store/apps/details?id=it.finanza.personalbudget" target="_blank" rel="noopener">
+          <span aria-hidden="true">▶</span><span><small>Scaricala gratis da</small>Google Play</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Sviluppata da Kevin Bonanno · <a href="mailto:app.kevin.app001@gmail.com">app.kevin.app001@gmail.com</a> ·
+    <a href="https://sites.google.com/view/personal-budget-privacy/home-page" target="_blank" rel="noopener">Privacy policy</a>
+  </div>
+</footer>
+</body>
+</html>
