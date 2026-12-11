@@ -1,0 +1,17 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "it.finanza.personalbudget",
+      "sha256_cert_fingerprints": [
+        "8E:EB:80:C4:AB:0D:57:11:B7:98:19:2F:28:5E:45:1C:9C:A3:87:A5:8C:74:BC:C8:32:00:D0:93:2C:DF:84:59",
+        "9E:A8:4A:62:C5:63:0A:06:2A:F8:39:79:18:8D:24:B0:87:9F:70:38:A9:7E:0D:F9:C4:35:8C:EB:51:37:1B:76",
+        "A4:61:6A:22:8A:A0:2D:D0:34:94:23:B7:9F:DA:46:20:85:CE:EC:EB:08:17:A3:F9:AC:10:07:0A:3D:F3:DA:E3"
+      ]
+    }
+  }
+]
