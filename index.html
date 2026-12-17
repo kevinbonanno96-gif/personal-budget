@@ -67,6 +67,8 @@ h1{font-size:clamp(2.3rem,6vw,3.7rem);font-weight:800;letter-spacing:-.025em}
 .play small{display:block;font:400 .72rem var(--body);opacity:.8}
 .play:hover{transform:translateY(-2px)}
 .stores{margin:.8rem 0 0;color:var(--muted);font-size:.95rem}
+.fine{margin:.35rem 0 0;color:var(--muted);font-size:.8rem;line-height:1.45}
+.cta .fine{color:inherit;margin-top:1rem}
 .pills{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem;padding:0;list-style:none}
 .pills li{background:var(--teal-soft);color:var(--teal);font-weight:600;font-size:.92rem;padding:.3rem .8rem;border-radius:99px}
 .receipt{background:var(--card);padding:1.6rem 1.5rem 2.2rem;border:1px solid var(--line);
@@ -136,7 +138,7 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem}
     {
       "@type":"FAQPage",
       "mainEntity":[
-        {"@type":"Question","name":"Quanto costa l’app?","acceptedAnswer":{"@type":"Answer","text":"Scaricare l’app è gratuito, poi serve un abbonamento annuale. In Italia costa 9,99 € all’anno su Android, con 7 giorni di prova gratuita per i nuovi clienti, e 11,99 € all’anno su iPhone. Il prezzo varia da Paese a Paese ed è sempre indicato nello store."}},
+        {"@type":"Question","name":"Quanto costa l’app?","acceptedAnswer":{"@type":"Answer","text":"Scaricare l’app è gratuito, poi serve un abbonamento annuale. In Italia costa 9,99 € all’anno su Android e 11,99 € all’anno su iPhone, con 7 giorni di prova gratuita per i nuovi clienti. Il prezzo varia da Paese a Paese ed è sempre indicato nello store."}},
         {"@type":"Question","name":"I miei dati vengono condivisi con terze parti?","acceptedAnswer":{"@type":"Answer","text":"Non vendiamo i tuoi dati. Le funzioni intelligenti (voce, foto, Chiedi e consigli) inviano a OpenAI solo i contenuti necessari per elaborarli. Se non le usi, puoi inserire le spese a mano."}},
         {"@type":"Question","name":"Posso scansionare gli scontrini?","acceptedAnswer":{"@type":"Answer","text":"Sì. Scansioni scontrini e fatture e ogni voce viene categorizzata automaticamente."}},
         {"@type":"Question","name":"Posso aggiungere una spesa a voce?","acceptedAnswer":{"@type":"Answer","text":"Sì. Detti la spesa con una nota vocale e viene registrata."}},
@@ -167,8 +169,9 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem}
         <span aria-hidden="true">↓</span><span><small>Download gratuito</small>Scarica l’app</span>
       </a>
       <p class="stores">Google Play · <span data-ios>App Store: in arrivo</span></p>
+      <p class="fine">7 giorni gratis per i nuovi clienti, poi abbonamento annuale. In Italia: 9,99&nbsp;€ su&nbsp;Android, 11,99&nbsp;€ su&nbsp;iPhone.</p>
       <ul class="pills">
-        <li>9,99 €/anno su Android · 11,99 €/anno su iPhone</li><li>Scontrini con scansione</li><li>Spese a voce</li><li>16 lingue</li><li>Export in Excel</li>
+        <li>Scontrini con scansione</li><li>Spese a voce</li><li>16 lingue</li><li>Export in Excel</li>
       </ul>
     </div>
     <div class="receipt" aria-hidden="true">
@@ -238,7 +241,7 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem}
       <h2>Domande frequenti</h2>
       <p class="sub">Le risposte alle domande più comuni.</p>
       <details open><summary>Quanto costa l’app?</summary>
-        <p>Scaricare l’app è gratuito, poi serve un abbonamento annuale. In Italia costa 9,99 € all’anno su Android, con 7 giorni di prova gratuita per i nuovi clienti, e 11,99 € all’anno su iPhone. Il prezzo varia da Paese a Paese ed è sempre indicato nello store prima dell’acquisto.</p></details>
+        <p>Scaricare l’app è gratuito, poi serve un abbonamento annuale. In Italia costa 9,99 € all’anno su Android e 11,99 € all’anno su iPhone, con 7 giorni di prova gratuita per i nuovi clienti. Il prezzo varia da Paese a Paese ed è sempre indicato nello store prima dell’acquisto.</p></details>
       <details><summary>I miei dati vengono condivisi con terze parti?</summary>
         <p>Non vendiamo i tuoi dati. Le funzioni intelligenti (voce, foto, Chiedi e consigli) inviano a OpenAI solo i contenuti necessari per elaborarli. Se non le usi, puoi inserire le spese a mano.</p></details>
       <details><summary>Posso scansionare gli scontrini?</summary>
@@ -262,6 +265,7 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem}
         <a class="play" href="scarica.html">
           <span aria-hidden="true">↓</span><span><small>Download gratuito</small>Scarica l’app</span>
         </a>
+        <p class="fine">7 giorni gratis per i nuovi clienti, poi abbonamento annuale. In Italia: 9,99&nbsp;€ su&nbsp;Android, 11,99&nbsp;€ su&nbsp;iPhone.</p>
       </div>
     </div>
   </section>
